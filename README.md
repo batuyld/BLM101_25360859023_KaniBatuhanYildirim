@@ -1,0 +1,2 @@
+# BLM101_25360859023_KaniBatuhanYildirim
+Bilgisayar Mühendisliğine Giriş dersi dönem ödevi
