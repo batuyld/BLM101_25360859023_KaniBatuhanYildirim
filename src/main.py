@@ -1,10 +1,10 @@
-hafiza = []
-pc = 0
-ir = ""
-acc=0
-komutlar = ["ADD", "SUB", "MUL", "LOAD"]
+hafiza = [] #Alınan komutları tutar
+pc = 0 #Program counter, hangi adımda olduğunun bellek adresini tutar.
+ir = "" #Instruction Register, yapılacak komutu tutar.
+acc=0 #Register, ana veriyi tutar.
+komutlar = ["ADD", "SUB", "MUL", "LOAD"] #CPU'da tanımlı komutlar.
 
-def komutAl():
+def komutAl(): #Kullanıcıdan sırasıyla komutları alır ve belleğe kaydeder.
     global hafiza,komutlar
     while True:
         print("Komutlari giriniz.")
@@ -16,19 +16,19 @@ def komutAl():
         else:
             hafiza.append(komut)
 
-def fetch():
+def fetch(): #Sayacı arttırır ve sıradaki komutu getirir.
     global pc,ir
     ir = hafiza[pc]
     pc += 1
 
-def decode():
+def decode(): #Komutu çözümler ve opcode ile operandı atar. 
     global ir
     decodeParcalari = ir.split()
     opcode = decodeParcalari[0]
     operand = int(decodeParcalari[1])
     return opcode, operand
 
-def execute(opcode,operand):
+def execute(opcode,operand): #Çözülen kodu çalıştırır ve opcode tanımlı değil ise hata verir.
     global acc, active, error
     error = False
     if opcode == "LOAD":
@@ -45,7 +45,7 @@ def execute(opcode,operand):
         error = True
         active = False
 
-def calistir():
+def calistir(): #Ana fonksiyondur komutları aldıktan sonra çalıştırılır ve gerekli fonksiyonları sırasıyla çalıştırır.
     global active, hafiza
     active = True
     while active and pc < len(hafiza):
